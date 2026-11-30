@@ -21,3 +21,13 @@ on real Tentacles.
 
 `scripts/` holds every PowerShell script; `build-tauris.template.js` + scripts -> `build-tauris.js`.
 `packages/` holds the demo zips (the builder also generates them in place).
+
+## v2 (applied in the instance on 30 Nov, 10:15)
+
+- Imported Tauris' own step templates (Process - Stop and Verify Termination, Process - Confirm running)
+  and added "COMSRV - Stop instance and verify termination" / "COMSRV - Confirm instance running",
+  which match by exe path (scripts/tpl-*.ps1). Stopping by process name would also stop clones.
+- Process is now: Approve (Prod) > Stop instance [template] > Deploy LIS / Deploy EGM >
+  Start in interactive session (scripts/start-comsrv.ps1) > Confirm running [template].
+- Runbook "Install PowerBuilder runtime" (Server Maintenance), package Tauris.PowerBuilder.Runtime.
+- Note: build-tauris.js still creates the v1 process; the v2 changes were applied on top through the API.
