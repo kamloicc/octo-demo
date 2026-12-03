@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gateway-lahntal-dev
+  namespace: argocd
+  annotations:
+    # Maps this Application to Octopus: space + project + environment + tenant (slugs)
+    argo.octopus.com/space: medialine-platform
+    argo.octopus.com/project: customer-gateway
+    argo.octopus.com/environment: dev
+    argo.octopus.com/tenant: lahntal-stadtwerke
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kamloicc/octo-demo.git
+    targetRevision: main
+    path: gitops/medialine-gateway/overlays/lahntal-stadtwerke/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gw-lahntal-dev
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]

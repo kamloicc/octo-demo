@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gateway-rheinpraxis-prod
+  namespace: argocd
+  annotations:
+    # Maps this Application to Octopus: space + project + environment + tenant (slugs)
+    argo.octopus.com/space: medialine-platform
+    argo.octopus.com/project: customer-gateway
+    argo.octopus.com/environment: prod
+    argo.octopus.com/tenant: rheinpraxis-kliniken
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kamloicc/octo-demo.git
+    targetRevision: main
+    path: gitops/medialine-gateway/overlays/rheinpraxis-kliniken/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gw-rheinpraxis-prod
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]

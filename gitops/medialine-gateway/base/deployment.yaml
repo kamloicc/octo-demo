@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customer-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: customer-gateway }
+  template:
+    metadata:
+      labels: { app: customer-gateway }
+    spec:
+      containers:
+        - name: gateway
+          image: ghcr.io/stefanprodan/podinfo:6.7.1
+          ports: [{ containerPort: 9898 }]
+          env:
+            - { name: PODINFO_UI_MESSAGE, value: "Medialine Customer Gateway" }
+          readinessProbe: { httpGet: { path: /readyz, port: 9898 } }
+          resources:
+            requests: { cpu: 10m, memory: 32Mi }
+            limits: { memory: 64Mi }
